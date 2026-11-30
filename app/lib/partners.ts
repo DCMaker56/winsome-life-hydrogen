@@ -197,6 +197,7 @@ export const PARTNERS: Record<string, Partner> = {
   carolees: {
     handle: 'carolees',
     name: 'Carolee\u2019s',
+    location: 'Norcross, GA',
     // Set up like Cahill Edit (Sydney, Nov 2026): every product for now (a
     // Shopify collection of all active products, add-ons left out), with
     // removals applied as exclusions so new products still show up.
