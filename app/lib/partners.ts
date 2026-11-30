@@ -23,6 +23,8 @@ import boxwoodCottageShare from '~/assets/partners/boxwood-cottage-share.jpg';
 import boxwoodCottageStorefront from '~/assets/partners/boxwood-cottage-storefront.jpg';
 import cahillEditLogo from '~/assets/partners/cahill-edit.png';
 import cahillEditShare from '~/assets/partners/cahill-edit-share.jpg';
+import caroleesLogo from '~/assets/partners/carolees.png';
+import caroleesShare from '~/assets/partners/carolees-share.jpg';
 import cornerstoneShare from '~/assets/partners/cornerstone-share.jpg';
 import willowTreeShare from '~/assets/partners/willow-tree-share.jpg';
 
@@ -191,6 +193,26 @@ export const PARTNERS: Record<string, Partner> = {
     shareImage: cahillEditShare,
     // Their olive green on a soft cream (from their logo).
     colors: {background: '#F4F2E9', text: '#5F6E3A', accent: '#7D8950'},
+  },
+  carolees: {
+    handle: 'carolees',
+    name: 'Carolee\u2019s',
+    // Set up like Cahill Edit (Sydney, Nov 2026): every product for now (a
+    // Shopify collection of all active products, add-ons left out), with
+    // removals applied as exclusions so new products still show up.
+    collection: 'partner-carolees',
+    // Shopify code discount CAROLEES35: 35% off the entire order, no end date.
+    discountCode: 'CAROLEES35',
+    discountPercent: 35,
+    intro:
+      'The full collection of The Winsome Life\u2019s personalized stationery, especially for Carolee\u2019s customers.',
+    logo: caroleesLogo,
+    viewToggle: true,
+    shareImage: caroleesShare,
+    website: 'https://carolees.net',
+    // Warm ivory with charcoal type and a deeper version of the logo's
+    // pale-blue bow as the accent.
+    colors: {background: '#FAF7F0', text: '#2B2B2B', accent: '#5E9EA6'},
   },
 };
 
