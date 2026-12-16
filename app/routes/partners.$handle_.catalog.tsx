@@ -264,7 +264,7 @@ export default function PartnerCatalog() {
           <strong>{partner.name} {data.since ? 'new products' : 'catalog'}</strong> ·{' '}
           {data.since ? `${data.productCount} products added since ${longDate(data.since)} · ` : ''}
           {data.newSince ? `${data.newCount} new since ${longDate(data.newSince)} · ` : ''}
-          {data.pages.length} pages · Letter size (8.5 × 11 in)
+          {data.pages.length} pages · Letter size (8.5 × 11 in) · In the print window, choose “Save as PDF” to make a PDF
         </p>
         {/* New products only: pick a date, or clear it for the full catalog. */}
         <form method="get" className="catalog-since">
@@ -411,7 +411,10 @@ function Picker({data}: {data: Extract<ReturnType<typeof useLoaderData<typeof lo
 }
 
 const CATALOG_CSS = `
-@page { size: letter; margin: 0; }
+/* Pages are sized to fit inside the printable area every browser and
+   printer leaves (Sydney, Dec 2026: Safari / Mac printing cut off the top and
+   the right of edge-to-edge 8.5 x 11 pages). */
+@page { size: letter; margin: .3in; }
 .catalog { background: #E9E5DF; padding: 24px 0 48px; color: #2D2D2D; }
 .catalog-toolbar { position: sticky; top: 0; z-index: 10; max-width: 8.5in; margin: 0 auto 20px; display: flex; gap: 16px; align-items: center; justify-content: space-between; background: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.08); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; }
 .catalog-since { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -421,7 +424,7 @@ const CATALOG_CSS = `
 .catalog-since a { color: #2D2D2D; text-decoration: underline; white-space: nowrap; }
 .cover-since { font-family: Montserrat, system-ui, sans-serif; font-size: 14pt; letter-spacing: .12em; margin-top: 10px; opacity: .85; }
 .catalog-toolbar button { background: #2D2D2D; color: #fff; padding: 10px 18px; border-radius: 4px; font-weight: 600; letter-spacing: .04em; }
-.catalog-page { position: relative; width: 8.5in; height: 11in; margin: 0 auto 24px; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.12); overflow: hidden; break-after: page; page-break-after: always; }
+.catalog-page { position: relative; width: 7.9in; height: 10.4in; margin: 0 auto 24px; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.12); overflow: hidden; break-after: page; page-break-after: always; }
 .page-number { position: absolute; bottom: .35in; left: 0; right: 0; text-align: center; font-family: Montserrat, sans-serif; font-size: 11pt; color: #8a8a8a; }
 .cover { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .75in; }
 .cover-eyebrow { font-family: Montserrat, sans-serif; font-size: 13pt; letter-spacing: .28em; text-transform: uppercase; opacity: .85; }
@@ -431,17 +434,19 @@ const CATALOG_CSS = `
 .cover-script { font-size: 44pt; line-height: 1.1; margin-top: .4in; }
 .cover-sub { font-family: 'Cormorant Garamond', serif; font-size: 20pt; letter-spacing: .14em; text-transform: uppercase; margin-top: .25in; }
 .cover-foot { font-family: Montserrat, sans-serif; font-size: 11pt; margin-top: auto; opacity: .8; }
-.toc { padding: .7in .7in; }
-.toc ul { height: 8.4in; column-count: 2; column-gap: .45in; column-fill: auto; }
+.toc { padding: .55in .55in; }
+.toc ul { height: 7.8in; column-count: 2; column-gap: .45in; column-fill: auto; }
 .toc li { break-inside: avoid; }
 .toc .toc-1 { break-after: avoid; }
 .toc ul > li:first-child.toc-1 { margin-top: 0; }
 .toc h1, .option h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34pt; color: #1B294E; margin-bottom: .25in; }
 .toc li { display: flex; align-items: baseline; gap: 8px; font-family: 'Cormorant Garamond', serif; line-height: 1.2; white-space: nowrap; }
-.toc li span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.toc li span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.toc li span:last-child { flex-shrink: 0; }
+.toc li { min-width: 0; width: 100%; }
 .toc .toc-1 { font-size: 16pt; font-weight: 700; margin-top: .14in; color: #1B294E; }
 .toc .toc-2 { font-size: 14pt; padding-left: .35in; }
-.toc .dots { flex: 1; border-bottom: 1.5px dotted #b9b2a6; transform: translateY(-4px); }
+.toc .dots { flex: 1 1 .2in; min-width: .2in; border-bottom: 1.5px dotted #b9b2a6; transform: translateY(-4px); }
 .products, .option { height: 100%; padding: .45in .5in .8in; display: flex; flex-direction: column; }
 .products header, .option header { display: flex; justify-content: space-between; font-family: Montserrat, sans-serif; font-size: 11pt; letter-spacing: .14em; text-transform: uppercase; color: #8a7a5c; border-bottom: 1.5px solid #e4dccd; padding-bottom: 8px; margin-bottom: .25in; }
 .products header span:first-child { color: #1B294E; font-weight: 700; }
