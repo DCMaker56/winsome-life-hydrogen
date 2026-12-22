@@ -2,23 +2,24 @@
  * Design: The Stationery Atelier
  * Newsletter: Email capture with elegant styling.
  * Charcoal background, gold accents, warm invitation.
+ *
+ * Posts to /api/subscribe, which creates/updates a Shopify customer and
+ * subscribes them to email marketing. Success shows only once Shopify confirms
+ * the save; on failure the typed email is kept so the visitor can retry.
  */
-import { useState } from "react";
+import { useId } from "react";
 import { motion } from "framer-motion";
+import { useFetcher } from "react-router";
 import { useInView } from "@/hooks/useInView";
-import { toast } from "sonner";
 
 export default function Newsletter() {
   const { ref, inView } = useInView({ threshold: 0.2 });
-  const [email, setEmail] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      toast.success("Thank you for subscribing! Check your email for your 10% off coupon.");
-      setEmail("");
-    }
-  };
+  const fetcher = useFetcher();
+  const emailId = useId();
+  const data = fetcher.data as { ok: boolean } | undefined;
+  const submitting = fetcher.state !== "idle";
+  const succeeded = data?.ok === true;
+  const failed = data?.ok === false;
 
   return (
     <section className="py-20 lg:py-24 bg-[#2D2D2D] relative overflow-hidden" ref={ref}>
@@ -38,51 +39,69 @@ export default function Newsletter() {
           className="max-w-xl mx-auto text-center"
         >
           <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C9A96E] to-transparent mx-auto mb-8" />
-          <h2
-            className="font-serif font-medium text-3xl md:text-4xl text-white mb-4"
-
-          >
+          <h2 className="font-serif font-medium text-3xl md:text-4xl text-white mb-4">
             Stay in Touch
           </h2>
-          <p
-            className="font-sans font-light text-white/60 mb-2 text-lg"
-
-          >
+          <p className="font-sans font-light text-white/60 mb-2 text-lg">
             Subscribe to receive a{" "}
             <span className="text-[#C9A96E] font-medium">10% off</span> coupon.
           </p>
-          <p
-            className="font-sans font-light text-white/40 mb-8 text-sm"
-
-          >
+          <p className="font-sans font-light text-white/40 mb-8 text-sm">
             Thoughtfully curated collections and delightful updates worth opening.
           </p>
 
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
-              required
-              className="font-sans flex-1 px-5 py-3.5 bg-white/10 border border-[#C9A96E]/30 text-white placeholder:text-white/40 text-sm tracking-wide focus:outline-none focus:border-[#C9A96E] transition-colors duration-300"
-
-            />
-            <button
-              type="submit"
-              className="font-sans font-medium px-8 py-3.5 bg-[#C9A96E] text-white text-sm tracking-[0.15em] uppercase hover:bg-[#b8964f] transition-colors duration-400"
-
+          {succeeded ? (
+            <p
+              role="status"
+              className="font-serif text-xl text-[#C9A96E] py-4"
             >
-              Subscribe
-            </button>
-          </form>
+              You&rsquo;re on the list. Welcome to The Winsome Life.
+            </p>
+          ) : (
+            <fetcher.Form
+              method="post"
+              action="/api/subscribe"
+              className="flex flex-col sm:flex-row gap-3"
+            >
+              {/* Honeypot (hidden from people and screen readers) */}
+              <div aria-hidden className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                <label>
+                  Website
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
 
-          <p
-            className="font-sans text-white/30 text-xs mt-4"
+              <label htmlFor={emailId} className="sr-only">
+                Email address
+              </label>
+              <input
+                id={emailId}
+                type="email"
+                name="email"
+                placeholder="Your email address"
+                required
+                autoComplete="email"
+                className="font-sans flex-1 px-5 py-3.5 bg-white/10 border border-[#C9A96E]/30 text-white placeholder:text-white/40 text-sm tracking-wide focus:outline-none focus:border-[#C9A96E] transition-colors duration-300"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="font-sans font-medium px-8 py-3.5 bg-[#C9A96E] text-white text-sm tracking-[0.15em] uppercase hover:bg-[#b8964f] transition-colors duration-400 disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {submitting ? "Subscribing…" : "Subscribe"}
+              </button>
+            </fetcher.Form>
+          )}
 
-          >
-            By subscribing, you agree to receive our emails. Unsubscribe at any time.
-          </p>
+          {failed ? (
+            <p role="alert" className="font-sans text-sm text-[#E8B4A0] mt-4">
+              Sorry, we couldn&rsquo;t add you just now. Please try again.
+            </p>
+          ) : (
+            <p className="font-sans text-white/30 text-xs mt-4">
+              By subscribing, you agree to receive our emails. Unsubscribe at any time.
+            </p>
+          )}
         </motion.div>
       </div>
     </section>

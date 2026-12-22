@@ -1,6 +1,6 @@
 import type {Route} from './+types/subscribe';
-import {useState} from 'react';
-import {Link} from 'react-router';
+import {useId} from 'react';
+import {Link, useFetcher} from 'react-router';
 import {Mail, Sparkles, PenLine} from 'lucide-react';
 
 export const meta: Route.MetaFunction = () => [
@@ -28,15 +28,12 @@ const perks = [
 ];
 
 export default function SubscribeRoute() {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // TODO: Wire this up to Shopify customer creation / email marketing
-    // consent (customerEmailMarketingConsentUpdate) instead of local state.
-    setSubmitted(true);
-  }
+  const fetcher = useFetcher();
+  const emailId = useId();
+  const data = fetcher.data as {ok: boolean} | undefined;
+  const submitting = fetcher.state !== 'idle';
+  const submitted = data?.ok === true;
+  const failed = data?.ok === false;
 
   return (
     <div className="bg-[#FAF8F5]">
@@ -66,37 +63,53 @@ export default function SubscribeRoute() {
             className="mt-10 font-serif text-xl italic text-[#2D2D2D]"
             role="status"
           >
-            You&rsquo;re on the list — welcome.
+            You&rsquo;re on the list. Welcome to The Winsome Life.
           </p>
         ) : (
-          <form
-            onSubmit={handleSubmit}
+          <fetcher.Form
+            method="post"
+            action="/api/subscribe"
             className="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row"
           >
-            <label htmlFor="newsletter-email" className="sr-only">
+            {/* Honeypot (hidden from people and screen readers) */}
+            <div aria-hidden className="absolute -left-[9999px] w-px h-px overflow-hidden">
+              <label>
+                Website
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
+            <label htmlFor={emailId} className="sr-only">
               Email address
             </label>
             <input
-              id="newsletter-email"
+              id={emailId}
               type="email"
+              name="email"
               required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
               placeholder="Your email address"
               className="h-12 flex-1 border border-[#2D2D2D]/20 bg-white px-4 font-sans text-sm text-[#2D2D2D] placeholder:text-[#2D2D2D]/40 focus:border-[#C9A96E] focus:outline-none"
             />
             <button
               type="submit"
-              className="h-12 bg-[#2D2D2D] px-8 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#C9A96E]"
+              disabled={submitting}
+              className="h-12 bg-[#2D2D2D] px-8 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#C9A96E] disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              Join
+              {submitting ? 'Joining…' : 'Join'}
             </button>
-          </form>
+          </fetcher.Form>
         )}
 
-        <p className="mt-4 font-sans text-xs text-[#2D2D2D]/50">
-          No noise, no clutter. Unsubscribe anytime.
-        </p>
+        {failed ? (
+          <p role="alert" className="mt-4 font-sans text-sm text-[#9E1B32]">
+            Sorry, we couldn&rsquo;t add you just now. Please try again.
+          </p>
+        ) : (
+          <p className="mt-4 font-sans text-xs text-[#2D2D2D]/50">
+            No noise, no clutter. Unsubscribe anytime.
+          </p>
+        )}
       </section>
 
       {/* Perks */}
