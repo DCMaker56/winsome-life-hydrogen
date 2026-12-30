@@ -1,5 +1,5 @@
 /*
- * The Holiday Gift Guide (Sydney, Nov 2026): "Who are you shopping for?"
+ * The Gift Guide (Sydney, Nov 2026; holiday wording dropped Dec 2026): "Who are you shopping for?"
  * tiles on the home page teaser and the /gift-guide page. Each tile opens a
  * collection (everything in it). Pictures come from the collection's image,
  * or its first product's photo, unless `image` is set.
@@ -29,7 +29,7 @@ export const RECIPIENTS: Recipient[] = [
 
 /** Shop by budget — Shop All with the price filter. */
 export const BUDGETS = [
-  {label: 'Under $25', note: 'Stocking stuffers', href: '/collections/all?price=under-25'},
+  {label: 'Under $25', note: 'Little luxuries', href: '/collections/all?price=under-25'},
   {label: '$25 – $50', note: 'Thoughtful gifts', href: '/collections/all?price=25-50'},
   {label: '$50 & Up', note: 'Something special', href: '/collections/all?price=50-up'},
 ];

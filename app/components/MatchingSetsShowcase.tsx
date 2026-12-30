@@ -35,11 +35,29 @@ export default function MatchingSetsShowcase({
   heading?: boolean;
 }) {
   if (!sets.length) return null;
+  // Home "Complete the Set": dressed up like fine stationery (Sydney, Dec
+  // 2026) — a soft gold dot pattern, a double gold frame around the section,
+  // a gold flourish over the heading and gold-bordered cards.
+  const fancy = !veteransDay && heading;
   return (
     <section
       className={`relative py-20 lg:py-24 ${veteransDay ? 'bg-[#1B2A4A]' : 'bg-[#FAF8F5]'}`}
+      style={
+        fancy
+          ? {
+              backgroundImage:
+                'radial-gradient(rgba(201,169,110,0.22) 1px, transparent 1.2px)',
+              backgroundSize: '22px 22px',
+            }
+          : undefined
+      }
       aria-labelledby="sets-title"
     >
+      {fancy && (
+        <div aria-hidden className="pointer-events-none absolute inset-3 md:inset-5 lg:inset-7 border border-[#C9A96E]/60">
+          <div className="absolute inset-[5px] border border-[#C9A96E]/30" />
+        </div>
+      )}
       {/* Veterans Day: red, white and navy stripe along the top. */}
       {veteransDay && (
         <div aria-hidden className="absolute inset-x-0 top-0 h-2 flex">
@@ -48,11 +66,23 @@ export default function MatchingSetsShowcase({
           <span className="flex-1 bg-[#B22234]" />
         </div>
       )}
-      <div className="container max-w-7xl">
+      {/* Extra side room so the cards sit inside the gold frame. */}
+      <div className={`container max-w-7xl ${fancy ? 'px-8 md:px-12' : ''}`}>
         {heading && (
         <div className="text-center mb-12">
           {veteransDay && (
             <p aria-hidden className="text-[#E8B04B] tracking-[0.6em] text-sm mb-3">&#9733; &#9733; &#9733;</p>
+          )}
+          {fancy && (
+            <div aria-hidden className="flex items-center justify-center gap-3 mb-5 text-[#C9A96E]">
+              <span className="h-px w-12 md:w-20 bg-gradient-to-r from-transparent to-[#C9A96E]" />
+              <svg viewBox="0 0 40 12" className="w-10 h-3" fill="currentColor">
+                <path d="M20 0 L24 6 L20 12 L16 6 Z" />
+                <circle cx="9" cy="6" r="1.6" />
+                <circle cx="31" cy="6" r="1.6" />
+              </svg>
+              <span className="h-px w-12 md:w-20 bg-gradient-to-l from-transparent to-[#C9A96E]" />
+            </div>
           )}
           <p className={`font-sans font-medium text-xs tracking-[0.3em] uppercase mb-3 ${veteransDay ? 'text-white' : 'text-[#2D2D2D]'}`}>
             {veteransDay ? `For Those Who Serve \u00b7 Save ${SET_DISCOUNT_PERCENT}%` : `Matching Sets \u00b7 Save ${SET_DISCOUNT_PERCENT}%`}
@@ -63,7 +93,7 @@ export default function MatchingSetsShowcase({
           >
             {veteransDay ? 'Matching' : 'Complete the'}{' '}
             <span
-              className={`inline-block text-[1.35em] leading-none relative top-[0.3em] ml-[0.05em] ${veteransDay ? 'text-[#E8B04B]' : ''}`}
+              className={`inline-block text-[1.35em] leading-none relative top-[0.3em] ml-[0.05em] ${veteransDay ? 'text-[#E8B04B]' : fancy ? 'text-[#B08D4F]' : ''}`}
               style={script}
             >
               {veteransDay ? 'U.S. Military' : 'Set'}
@@ -83,7 +113,12 @@ export default function MatchingSetsShowcase({
           {sets.map((set) => {
             const [a, b] = set.pieces;
             return (
-              <li key={set.design} className="bg-white shadow-[0_12px_30px_-20px_rgba(45,45,45,0.35)] flex flex-col">
+              <li
+                key={set.design}
+                className={`bg-white shadow-[0_12px_30px_-20px_rgba(45,45,45,0.35)] flex flex-col ${
+                  fancy ? 'p-2 ring-1 ring-[#C9A96E]/50' : ''
+                }`}
+              >
                 <div className="relative grid grid-cols-2 gap-px bg-[#2D2D2D]/5">
                   {[a, b].map((p) => (
                     <Link key={p.handle} to={`/products/${p.handle}`} prefetch="intent" className="group block bg-white">
@@ -105,7 +140,7 @@ export default function MatchingSetsShowcase({
                 </div>
                 <div className="px-5 py-5 text-center flex-1 flex flex-col">
                   {/* Below the photos so it never covers them (Sydney). */}
-                  <span className={`self-center mb-2 ${veteransDay ? 'bg-[#B22234]' : 'bg-[#2D2D2D]'} text-white font-sans font-semibold text-[10px] tracking-[0.16em] uppercase px-2.5 py-1`}>
+                  <span className={`self-center mb-2 ${veteransDay ? 'bg-[#B22234]' : fancy ? 'bg-[#B08D4F]' : 'bg-[#2D2D2D]'} text-white font-sans font-semibold text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 whitespace-nowrap`}>
                     Save {SET_DISCOUNT_PERCENT}% on the set
                   </span>
                   <p className="font-serif text-xl text-[#2D2D2D]">{set.design}</p>

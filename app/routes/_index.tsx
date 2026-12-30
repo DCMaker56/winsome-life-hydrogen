@@ -20,7 +20,6 @@ import {
 } from '~/lib/shopify-transform';
 import {CatalogProvider} from '~/hooks/useProducts';
 import HeroSection from '~/components/HeroSection';
-import TwoUpFeature from '~/components/TwoUpFeature';
 import GiftGuideTeaser from '~/components/GiftGuideTeaser';
 import {loadRecipients} from '~/lib/gift-guide';
 import PetsSection, {type PetProduct} from '~/components/PetsSection';
@@ -113,7 +112,7 @@ export async function loader({context}: Route.LoaderArgs) {
       variables: {handle: 'dogs', first: 40},
       cache: context.storefront.CacheShort(),
     }),
-    // Holiday Gift Guide teaser circles (replaced "Shop by Interest").
+    // Gift Guide teaser circles (replaced "Shop by Interest").
     loadRecipients(context.storefront as never),
     // "Shop by Product Type" square-tile images.
     context.storefront.query<Record<string, CollImg>>(PRODUCT_TYPE_QUERY, {
@@ -178,17 +177,16 @@ export default function HomePage() {
   return (
     <CatalogProvider products={products} collections={COLLECTIONS}>
       <main className="min-h-screen bg-[#FAF8F5]">
-        {/* Order per Sydney (Nov 2026): Hero → Holiday Card Shop / Holiday
-            Table → reviews → Holiday Gift Guide → Founder's Welcome → value
-            bar → Shop by Product Type → Dogs & Cats → Notes Worth Saluting
-            (through Veterans Day), then Complete the Set. */}
+        {/* Order per Sydney (Dec 2026): Hero → reviews → Gift Guide →
+            Founder's Welcome → value bar → Shop by Product Type → Dogs & Cats
+            → Notes Worth Saluting, then Complete the Set. The Holiday Card
+            Shop / Holiday Table squares came out after Christmas. */}
         {/* Black Friday (through Mon Nov 30): the first slide of the
             rotating hero; it drops out on its own afterwards. */}
         <HeroSection promo={blackFridayActive() ? <BlackFridayHero fill /> : undefined} />
         {/* Holiday Sale banner + countdown; hides itself after Nov 30. */}
         <HolidaySaleBanner />
         <Marquee />
-        <TwoUpFeature />
         <SocialProof />
         <GiftGuideTeaser recipients={recipients} />
         <BrandStory />

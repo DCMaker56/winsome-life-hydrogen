@@ -1,7 +1,8 @@
 /*
- * Home page Holiday Gift Guide teaser (replaces "Shop by Interest", Sydney,
- * Nov 2026): "Who are you shopping for?" circles in deep holiday green, each
- * opening that collection, plus a button to the full guide (/gift-guide).
+ * Home page Gift Guide teaser (replaced "Shop by Interest", Sydney, Nov
+ * 2026): "Who are you shopping for?" circles on brand navy (was holiday green
+ * until Dec 2026), each opening that collection, plus a button to the full
+ * guide (/gift-guide).
  */
 import {Link} from 'react-router';
 
@@ -62,11 +63,11 @@ export function RecipientCircles({
 export default function GiftGuideTeaser({recipients}: {recipients: RecipientTile[]}) {
   if (!recipients?.length) return null;
   return (
-    <section className="py-20 lg:py-24 bg-[#0B5D3B]" aria-label="Holiday gift guide">
+    <section className="py-20 lg:py-24 bg-[#1B294E]" aria-label="Gift guide">
       <div className="container">
         <div className="text-center mb-12">
           <p className="font-sans font-medium text-xs tracking-[0.3em] uppercase text-white/70 mb-3">
-            The Holiday Gift Guide
+            The Gift Guide
           </p>
           <h2 className="font-serif font-medium text-3xl md:text-[2.6rem] text-white">
             Who are you{' '}

@@ -190,7 +190,7 @@ export default function SocialProof({
   return (
     <section
       ref={sectionRef}
-      className="py-20 lg:py-28 bg-[#CADEEA]"
+      className="py-20 lg:py-28 bg-[#FAF8F5]"
       aria-roledescription="carousel"
       aria-label="Customer reviews"
       onMouseEnter={() => setPaused(true)}
