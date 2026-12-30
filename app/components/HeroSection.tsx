@@ -46,7 +46,14 @@ type Slide = {
    * Replaces the "Uniquely You. On Paper." tagline for this slide. `script`
    * is the word set in Parisian Script (where the honeybee perches).
    */
-  headline?: {lead: string; script: string; tail?: string; line2: [string, string]};
+  headline?: {
+    lead: string;
+    script: string;
+    tail?: string;
+    line2: [string, string];
+    /** Where the honeybee perches on the script word (CSS left/top). */
+    bee?: {left: string; top: string};
+  };
   /** Short seasonal line above the button. */
   subline?: string;
   /** Show the Holiday Sale tag (~/lib/holiday-sale) while the sale runs. */
@@ -70,7 +77,8 @@ const SLIDES: Slide[] = [
     desktopNoHaze: true,
     // Keep the stationery (right side) when narrower screens trim the image.
     desktopPosition: "right center",
-    headline: {lead: "A", script: "Fresh", tail: "Start,", line2: ["On", "Paper."]},
+    // Bee up and to the right of the "h" in "Fresh" (Sydney, Dec 2026).
+    headline: {lead: "A", script: "Fresh", tail: "Start,", line2: ["On", "Paper."], bee: {left: "100%", top: "2%"}},
     subline: "Personalized notepads & stationery for the year ahead",
     cta: {label: "Shop Monograms", href: "/collections/monogram-styles"},
     side: "left",
@@ -219,7 +227,10 @@ export default function HeroSection({promo}: {promo?: React.ReactNode} = {}) {
                 </span>
                 {/* Honeybee perched on the upper right of the "u" in "You." (Sydney, Nov 2026).
                     Flight animation off for now; the path is kept in HERO_CSS. */}
-                <span className="wl-bee absolute w-max left-[86%] top-[30%] -translate-x-1/2 -translate-y-1/2 ml-3.5 -mt-2 md:ml-6 md:-mt-3">
+                <span
+                  className={`wl-bee absolute w-max ${headline.bee ? "" : "left-[86%] top-[30%]"} -translate-x-1/2 -translate-y-1/2 ml-3.5 -mt-2 md:ml-6 md:-mt-3`}
+                  style={headline.bee}
+                >
                   <HoneyBee size={58} slant={-20} />
                 </span>
               </span>
