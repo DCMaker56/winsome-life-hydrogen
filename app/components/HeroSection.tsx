@@ -10,8 +10,8 @@ import {HolidaySaleHeroTag} from '~/components/HolidaySale';
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router";
 import { HoneyBee } from "./HoneyBee";
-import christmasDesktop from "~/assets/hero/christmas-plaid-desktop.webp";
-import christmasPhone from "~/assets/hero/christmas-plaid-phone.webp";
+import newYearDesktop from "~/assets/hero/new-year-desktop.webp";
+import newYearPhone from "~/assets/hero/new-year-phone.webp";
 
 const CDN = "https://caatee-kr.myshopify.com/cdn/shop/files";
 
@@ -49,17 +49,18 @@ type Slide = {
 };
 const SLIDES: Slide[] = [
   {
-    // Christmas plaid on solid red (Sydney, Nov 2026) — computers only for now.
-    image: christmasPhone,
-    alt: "Personalized red tartan plaid Christmas photo card, notepad, gift tag and wine tag on a red background",
-    desktopImage: christmasDesktop,
+    // New Year (Sydney, Dec 2026): her digital flat-lay on a soft blue
+    // gradient, stationery on the right. The phone version is built from the
+    // same art with the stationery moved to the lower half.
+    image: newYearPhone,
+    alt: "Personalized monogrammed notecard, notepad and return-address envelope with a gold pen on a soft blue background",
+    desktopImage: newYearDesktop,
     phoneDesigned: true,
-    desktopLight: true,
-    // Keep the products (right side) when narrower screens trim the image.
-    desktopPosition: "70% center",
-    subline: "Make the season beautifully personal.",
-    cta: {label: "Shop Christmas / Holiday", href: "/collections/christmas-holiday"},
-    sale: true,
+    desktopNoHaze: true,
+    // Keep the stationery (right side) when narrower screens trim the image.
+    desktopPosition: "right center",
+    subline: "New year. New stationery.",
+    cta: {label: "Shop Stationery", href: "/collections/all"},
     side: "left",
   },
   {
