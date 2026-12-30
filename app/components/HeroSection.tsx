@@ -42,11 +42,22 @@ type Slide = {
   desktopPosition?: string;
   /** Button under the tagline, e.g. "Shop Christmas / Holiday". */
   cta?: {label: string; href: string};
+  /**
+   * Replaces the "Uniquely You. On Paper." tagline for this slide. `script`
+   * is the word set in Parisian Script (where the honeybee perches).
+   */
+  headline?: {lead: string; script: string; tail?: string; line2: [string, string]};
   /** Short seasonal line above the button. */
   subline?: string;
   /** Show the Holiday Sale tag (~/lib/holiday-sale) while the sale runs. */
   sale?: boolean;
 };
+const DEFAULT_HEADLINE: NonNullable<Slide["headline"]> = {
+  lead: "Uniquely",
+  script: "You.",
+  line2: ["On", "Paper."],
+};
+
 const SLIDES: Slide[] = [
   {
     // New Year (Sydney, Dec 2026): her digital flat-lay on a soft blue
@@ -59,7 +70,8 @@ const SLIDES: Slide[] = [
     desktopNoHaze: true,
     // Keep the stationery (right side) when narrower screens trim the image.
     desktopPosition: "right center",
-    subline: "New year. New stationery.",
+    headline: {lead: "A", script: "Fresh", tail: "Start,", line2: ["On", "Paper."]},
+    subline: "Personalized notepads & stationery for the year ahead",
     cta: {label: "Shop Monograms", href: "/collections/monogram-styles"},
     side: "left",
   },
@@ -132,6 +144,7 @@ export default function HeroSection({promo}: {promo?: React.ReactNode} = {}) {
   const noHaze = light || !!slide.desktopNoHaze;
   // On phones, designed slides get the same look as on computers.
   const phone = !!slide.phoneDesigned;
+  const headline = slide.headline ?? DEFAULT_HEADLINE;
 
   return (
     <section className="relative w-full overflow-hidden">
@@ -183,8 +196,12 @@ export default function HeroSection({promo}: {promo?: React.ReactNode} = {}) {
             <p className="wl-word wl-eyebrow font-sans font-medium text-[11px] md:text-xs tracking-[0.32em] uppercase text-[#2D2D2D] mb-8 md:mb-9">
               Personalized Stationery
             </p>
-            <h1 className="font-serif font-medium text-[#2D2D2D] leading-[1.05] text-5xl md:text-6xl lg:text-[4.5rem]">
-              <span className="wl-word wl-w1 inline-block">Uniquely</span>{" "}
+            {/* key: the words animate in again when the headline changes. */}
+            <h1
+              key={headline.lead + headline.script}
+              className="font-serif font-medium text-[#2D2D2D] leading-[1.05] text-5xl md:text-6xl lg:text-[4.5rem]"
+            >
+              <span className="wl-word wl-w1 inline-block">{headline.lead}</span>{" "}
               <span className="relative inline-block">
                 {/* "You." in Parisian Script, about 15% smaller than the
                     original 1.4em so it doesn't overpower the line (Nov 2026). */}
@@ -198,7 +215,7 @@ export default function HeroSection({promo}: {promo?: React.ReactNode} = {}) {
                     paddingRight: "0.08em",
                   }}
                 >
-                  You.
+                  {headline.script}
                 </span>
                 {/* Honeybee perched on the upper right of the "u" in "You." (Sydney, Nov 2026).
                     Flight animation off for now; the path is kept in HERO_CSS. */}
@@ -206,9 +223,15 @@ export default function HeroSection({promo}: {promo?: React.ReactNode} = {}) {
                   <HoneyBee size={58} slant={-20} />
                 </span>
               </span>
+              {headline.tail && (
+                <>
+                  {" "}
+                  <span className="wl-word wl-w2 inline-block">{headline.tail}</span>
+                </>
+              )}
               <br />
-              <span className="wl-word wl-w3 inline-block">On</span>{" "}
-              <span className="wl-word wl-w4 inline-block">Paper.</span>
+              <span className="wl-word wl-w3 inline-block">{headline.line2[0]}</span>{" "}
+              <span className="wl-word wl-w4 inline-block">{headline.line2[1]}</span>
             </h1>
             {slide.subline && (
               <p
