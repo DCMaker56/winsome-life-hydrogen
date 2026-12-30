@@ -60,7 +60,7 @@ const SLIDES: Slide[] = [
     // Keep the stationery (right side) when narrower screens trim the image.
     desktopPosition: "right center",
     subline: "New year. New stationery.",
-    cta: {label: "Shop Stationery", href: "/collections/all"},
+    cta: {label: "Shop Monograms", href: "/collections/monogram-styles"},
     side: "left",
   },
   {
