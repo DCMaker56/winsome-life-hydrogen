@@ -23,6 +23,7 @@ import HeroSection from '~/components/HeroSection';
 import GiftGuideTeaser from '~/components/GiftGuideTeaser';
 import {loadRecipients} from '~/lib/gift-guide';
 import PetsSection, {type PetProduct} from '~/components/PetsSection';
+import ValentinesSection, {type ValentineProduct} from '~/components/ValentinesSection';
 import Marquee from '~/components/Marquee';
 import ShopByProductType from '~/components/ShopByProductType';
 import MatchingSetsShowcase, {
@@ -100,6 +101,7 @@ export async function loader({context}: Route.LoaderArgs) {
   const [
     {products},
     {collection: pets},
+    {collection: valentines},
     recipients,
     productTypeData,
     matchingSets,
@@ -110,6 +112,11 @@ export async function loader({context}: Route.LoaderArgs) {
     // "For the Love of Dogs & Cats" section — the Dogs & Cats collection.
     context.storefront.query(HOME_COLLECTION_QUERY, {
       variables: {handle: 'dogs', first: 40},
+      cache: context.storefront.CacheShort(),
+    }),
+    // Valentine's Day section (shows Dec 26 – Feb 14).
+    context.storefront.query(HOME_COLLECTION_QUERY, {
+      variables: {handle: 'valentines-day', first: 20},
       cache: context.storefront.CacheShort(),
     }),
     // Gift Guide teaser circles (replaced "Shop by Interest").
@@ -135,6 +142,19 @@ export async function loader({context}: Route.LoaderArgs) {
   const militarySets = VETERANS_DAY_SETS.flatMap(toFeatured);
   const featuredSets = FEATURED_SETS.flatMap(toFeatured);
 
+  type HomeNode = NonNullable<typeof pets>['products']['nodes'][number];
+  const toCard = (p: HomeNode) => {
+    const prices = (p.variants?.nodes ?? [])
+      .map((v) => Number(v.price?.amount))
+      .filter((n) => n > 0);
+    return {
+      handle: p.handle,
+      title: p.title,
+      image: p.featuredImage?.url ?? p.images?.nodes?.[0]?.url ?? null,
+      price: prices.length ? Math.min(...prices) : null,
+    };
+  };
+  const valentineProducts: ValentineProduct[] = (valentines?.products?.nodes ?? []).map(toCard);
   const petProducts: PetProduct[] = (pets?.products?.nodes ?? []).map((p) => {
     const prices = (p.variants?.nodes ?? [])
       .map((v) => Number(v.price?.amount))
@@ -166,13 +186,14 @@ export async function loader({context}: Route.LoaderArgs) {
     recipients,
     productTypes,
     petProducts,
+    valentineProducts,
     militarySets,
     featuredSets,
   };
 }
 
 export default function HomePage() {
-  const {products, recipients, productTypes, petProducts, militarySets, featuredSets} =
+  const {products, recipients, productTypes, petProducts, valentineProducts, militarySets, featuredSets} =
     useLoaderData<typeof loader>();
   return (
     <CatalogProvider products={products} collections={COLLECTIONS}>
@@ -187,6 +208,8 @@ export default function HomePage() {
         {/* Holiday Sale banner + countdown; hides itself after Nov 30. */}
         <HolidaySaleBanner />
         <Marquee />
+        {/* Valentine's Day, Dec 26 – Feb 14 (Sydney, Dec 2026). */}
+        <ValentinesSection products={valentineProducts} />
         <SocialProof />
         <GiftGuideTeaser recipients={recipients} />
         <BrandStory />

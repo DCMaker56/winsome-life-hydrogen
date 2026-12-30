@@ -36,17 +36,17 @@ export default function MatchingSetsShowcase({
 }) {
   if (!sets.length) return null;
   // Home "Complete the Set": dressed up like fine stationery (Sydney, Dec
-  // 2026) — a soft gold dot pattern, a double gold frame around the section,
+  // 2026) — soft sage with a fine white dot pattern, a double gold frame around the section,
   // a gold flourish over the heading and gold-bordered cards.
   const fancy = !veteransDay && heading;
   return (
     <section
-      className={`relative py-20 lg:py-24 ${veteransDay ? 'bg-[#1B2A4A]' : 'bg-[#FAF8F5]'}`}
+      className={`relative py-20 lg:py-24 ${veteransDay ? 'bg-[#1B2A4A]' : fancy ? 'bg-[#DCE5D5]' : 'bg-[#FAF8F5]'}`}
       style={
         fancy
           ? {
               backgroundImage:
-                'radial-gradient(rgba(201,169,110,0.22) 1px, transparent 1.2px)',
+                'radial-gradient(rgba(255,255,255,0.55) 1px, transparent 1.3px)',
               backgroundSize: '22px 22px',
             }
           : undefined

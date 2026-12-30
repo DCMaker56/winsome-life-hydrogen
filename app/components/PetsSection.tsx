@@ -12,6 +12,7 @@
 import {Link} from 'react-router';
 import {ResponsiveImg} from '~/components/ResponsiveImg';
 import bow from '~/assets/home/bow-watercolor.png';
+import {homeSeason, type Season} from '~/lib/seasons';
 
 export type PetProduct = {
   handle: string;
@@ -65,15 +66,6 @@ const name = (p: PetProduct) =>
     .trim();
 const script = {fontFamily: "'Parisian Script', 'Great Vibes', cursive", lineHeight: 0.9} as const;
 
-type Season = 'holiday' | 'valentine' | null;
-function petSeason(d = new Date()): Season {
-  const m = d.getMonth(); // 0 = Jan
-  const day = d.getDate();
-  if (m >= 9 && !(m === 11 && day > 25)) return 'holiday'; // Oct 1 – Dec 25
-  if ((m === 11 && day > 25) || m === 0 || (m === 1 && day <= 14)) return 'valentine'; // Dec 26 – Feb 14
-  return null;
-}
-
 function sortPets(products: PetProduct[], season: Season) {
   const shown = products.filter((p) => !isValentine(p.title) || season === 'valentine');
   const holiday =
@@ -119,7 +111,7 @@ const THEMES = {
 } as const;
 
 export default function PetsSection({products}: {products: PetProduct[]}) {
-  const season = petSeason();
+  const season = homeSeason();
   const {holiday, everyday} = sortPets(products, season);
   if (!holiday.length && !everyday.length) return null;
   const t = THEMES[season === 'holiday' ? 'green' : 'blush'];
